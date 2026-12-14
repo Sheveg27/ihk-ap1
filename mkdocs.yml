@@ -1,0 +1,52 @@
+site_name: IHK AP1 — Fragen & Antworten
+site_url: https://sheveg27.github.io/ihk-ap1/
+theme:
+  name: material
+  language: de
+  features:
+    - navigation.sections
+    - toc.follow
+    - search.suggest
+    - search.highlight
+
+plugins:
+  - search:
+      lang:
+        - de
+        - ru
+  - tags
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.tabbed:
+      alternate_style: true
+
+extra_javascript:
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Start: index.md
+  - Algorithmen:
+      - Big O Zeitkomplexitaet: algorithmen/big-o-zeitkomplexitaet.md
+      - Bubble Vs Merge Sort: algorithmen/bubble-vs-merge-sort.md
+  - Datenbanken:
+      - Acid Eigenschaften Transaktionen: datenbanken/acid-eigenschaften-transaktionen.md
+  - Netzwerk:
+      - Vlan Access Trunk: netzwerk/vlan-access-trunk.md
+      - Nat Pat Ipv4: netzwerk/nat-pat-ipv4.md
+      - Social Engineering Methoden Gegenmassnahmen: netzwerk/social-engineering-methoden-gegenmassnahmen.md
+      - Firewall Paketfilter Stateful Application: netzwerk/firewall-paketfilter-stateful-application.md
+      - Mfa Faktorkategorien: netzwerk/mfa-faktorkategorien.md
+  - Softwareentwicklung:
+      - Container Vs Vm: softwareentwicklung/container-vs-vm.md
+      - Backup 3 2 1 Und Backup Arten: softwareentwicklung/backup-3-2-1-und-backup-arten.md
+      - Raid 1 5 10 Kapazitaet: softwareentwicklung/raid-1-5-10-kapazitaet.md
+      - Compiler Vs Interpreter: softwareentwicklung/compiler-vs-interpreter.md
+      - Kanban Vs Scrum Kernprinzipien: softwareentwicklung/kanban-vs-scrum-kernprinzipien.md
+  - Wirtschaft:
+      - Dsgvo Grundsaetze Verantwortlicher Auftragsverarbeiter: wirtschaft/dsgvo-grundsaetze-verantwortlicher-auftragsverarbeiter.md
+  - Tags: tags.md
