@@ -336,3 +336,153 @@ Kernprinzipien (Praktiken) von Kanban:
 - **Ограничение WIP (*Work in Progress*):** лимит одновременных задач в колонке для предотвращения узких мест.
 - **Управление потоком и Pull-принцип:** новая задача берётся только при освобождении ёмкости; измеряется время прохождения.
 - **Явные правила процесса** и **циклы обратной связи** для непрерывного улучшения (*Kaizen*).
+
+<!-- card -->
+topic: netzwerk
+slug: tcp-udp-ports-und-udp-vs-tcp
+tags: [ap1, netzwerk, tcp, udp, ports]
+score: 2.5/6
+
+## Nennen Sie fünf wichtige TCP- und UDP-Portnummern mit dem zugehörigen Dienst. Wann wird UDP statt TCP bevorzugt?
+
+### DE
+- **22 / TCP:** SSH (verschlüsselter Fernzugriff)
+- **53 / UDP (und TCP):** DNS (Namensauflösung; TCP u. a. bei Zonentransfer und großen Antworten)
+- **67, 68 / UDP:** DHCP (automatische IP-Konfiguration: Server `67`, Client `68`)
+- **80 / TCP:** HTTP (unverschlüsselte Webübertragung)
+- **443 / TCP (und UDP):** HTTPS (TLS-verschlüsselte Webübertragung; UDP bei HTTP/3 bzw. QUIC)
+
+**UDP statt TCP:** UDP arbeitet **verbindungslos** ohne 3-Way-Handshake, Empfangsbestätigung und Retransmission. Es wird bevorzugt, wenn **geringe Latenz** und geringer Overhead wichtiger sind als einzelne Paketverluste (z. B. VoIP, Live-Streaming, Online-Spiele, DNS).
+
+### RU
+- **22 / TCP:** SSH (шифрованный удалённый доступ)
+- **53 / UDP (и TCP):** DNS (разрешение имён; TCP в т. ч. при передаче зон и крупных ответах)
+- **67, 68 / UDP:** DHCP (автоматическая выдача IP-конфигурации: сервер `67`, клиент `68`)
+- **80 / TCP:** HTTP (нешифрованная передача веб-данных)
+- **443 / TCP (и UDP):** HTTPS (передача веб-данных с TLS; UDP для HTTP/3 / QUIC)
+
+**UDP вместо TCP:** UDP работает **без установления соединения**, без 3-Way-Handshake, подтверждений доставки и повторной отправки. Его выбирают, когда **низкая задержка** и малые накладные расходы важнее потери отдельных пакетов (например, VoIP, стриминг, онлайн-игры, DNS).
+
+### NOTE
+Итог: 2,5 / 6 (41,7 %). Пять портов: 0,5/3 — `443` ошибочно отнесён к почте (это HTTPS), для `8080` не указаны протокол и служба, ещё 3 порта отсутствуют. UDP вместо TCP: 2/3 — верны отсутствие подтверждения и примеры; не названы 3-Way-Handshake, Retransmission и низкая задержка.
+
+<!-- card -->
+topic: softwareentwicklung
+slug: wasserfall-vs-scrum
+tags: [ap1, softwareentwicklung, projektmanagement, wasserfall, scrum]
+score: 4/6
+
+## Vergleichen Sie das Wasserfallmodell und Scrum. Nennen Sie jeweils Vor- und Nachteile und wann welches Modell geeignet ist.
+
+### DE
+- **Wasserfallmodell (sequenziell):** Phasen (*Analyse, Entwurf, Implementierung, Test, Betrieb*) laufen nacheinander ab. *Vorteile:* klare Meilensteine, gute Planbarkeit von Budget, Terminen und Dokumentation. *Nachteile:* unflexibel bei späten Änderungen, Fehler fallen oft erst spät im Test auf. *Geeignet:* stabile, klar definierte Anforderungen und regulierte/standardisierte Projekte.
+- **Scrum (iterativ-inkrementell):** Entwicklung in kurzen **Sprints** (1–4 Wochen) mit festen Rollen (*Product Owner*, *Scrum Master*, *Developers*). *Vorteile:* schnelle Anpassung an neue Anforderungen, frühes Kundenfeedback und lauffähige Inkremente. *Nachteile:* schwerer planbare Gesamtkosten/-termine, hoher Abstimmungsaufwand. *Geeignet:* komplexe Projekte mit unklaren oder sich häufig ändernden Anforderungen.
+
+### RU
+- **Wasserfallmodell (последовательная модель):** фазы (*анализ, проектирование, реализация, тестирование, эксплуатация*) идут строго друг за другом. *Плюсы:* чёткие вехи, хорошая планируемость бюджета, сроков и документации. *Минусы:* низкая гибкость при поздних правках, ошибки часто выявляются поздно на тестировании. *Подходит:* стабильные, чётко заданные требования и регламентированные/стандартные проекты.
+- **Scrum (итеративно-инкрементальная модель):** разработка короткими **спринтами** (1–4 недели) с чёткими ролями (*Product Owner*, *Scrum Master*, *Developers*). *Плюсы:* быстрая адаптация к новым требованиям, ранняя обратная связь заказчика и рабочие инкременты. *Минусы:* сложнее прогнозировать итоговый бюджет и срок, высокие затраты на коммуникацию. *Подходит:* сложные проекты с неясными или часто меняющимися требованиями.
+
+### NOTE
+Итог: 4 / 6 (66,7 %). Сравнение моделей: 1/2 — нет явного противопоставления последовательных фаз и итеративных спринтов. Плюсы и минусы: 1,5/2 — ответственности в Scrum на самом деле чётко разграничены. Применимость: 1,5/2 — привязка Wasserfall к авторитарному стилю руководства неточна.
+
+<!-- card -->
+topic: datenbanken
+slug: sql-ddl-dml-dcl
+tags: [ap1, datenbanken, sql, ddl, dml, dcl]
+score: 2.5/6
+
+## Erklären Sie den Unterschied zwischen DDL, DML und DCL in SQL und nennen Sie jeweils zwei Befehle.
+
+### DE
+- **DDL (Data Definition Language):** definiert, ändert oder löscht die **Datenbankstruktur** (Schema, Tabellen, Indizes). Befehle: `CREATE`, `ALTER` (auch `DROP`).
+- **DML (Data Manipulation Language):** fügt **Datensätze** in Tabellen ein, ändert oder löscht sie (`SELECT` wird meist separat als DQL geführt). Befehle: `INSERT`, `DELETE` (auch `UPDATE`).
+- **DCL (Data Control Language):** steuert **Zugriffsrechte** von Benutzern und Rollen auf Datenbankobjekte. Befehle: `GRANT`, `REVOKE`.
+
+### RU
+- **DDL (Data Definition Language):** определяет, изменяет или удаляет **структуру базы данных** (схему, таблицы, индексы). Команды: `CREATE`, `ALTER` (также `DROP`).
+- **DML (Data Manipulation Language):** добавляет, изменяет или удаляет **записи** в таблицах (`SELECT` обычно выделяют отдельно в DQL). Команды: `INSERT`, `DELETE` (также `UPDATE`).
+- **DCL (Data Control Language):** управляет **правами доступа** пользователей и ролей к объектам базы данных. Команды: `GRANT`, `REVOKE`.
+
+### NOTE
+Итог: 2,5 / 6 (41,7 %). DDL: 1/2 — верны расшифровка и `CREATE`, нет пояснения о схеме и второй команды. DML: 1,5/2 — верны расшифровка, `INSERT` и `DELETE`, нет пояснения о записях. DCL: 0/2 — ответ отсутствует.
+
+<!-- card -->
+topic: algorithmen
+slug: hashmap-hashing-kollisionen
+tags: [ap1, algorithmen, datenstrukturen, hashmap, hashing]
+score: —
+
+## Was ist eine HashMap? Erklären Sie das Prinzip des Hashings und wie Kollisionen behandelt werden können.
+
+### DE
+Eine **HashMap** speichert eindeutige Schlüssel-Wert-Paare (*Key-Value-Pairs*) und ermöglicht im Mittel Zugriff, Einfügen und Löschen in $O(1)$ (im Worst Case $O(n)$).
+
+- **Hashing-Prinzip:** Eine deterministische Hashfunktion bildet den Schlüssel auf einen ganzzahligen Hashwert ab; `hash(key) mod m` bestimmt den Bucket-Index im zugrunde liegenden Array der Größe $m$.
+- **Kollisionsbehandlung** (zwei verschiedene Schlüssel treffen denselben Index):
+  - **Separate Chaining (Verkettung):** Jeder Bucket speichert eine verkettete Liste (oder ab einer Schwelle einen balancierten Baum) aller kollidierenden Einträge.
+  - **Open Addressing (offene Adressierung):** Alle Einträge liegen direkt im Array; bei Belegung wird nach einem festen Schema (z. B. *Linear Probing*) der nächste freie Platz gesucht.
+
+### RU
+**HashMap** хранит уникальные пары «ключ — значение» (*Key-Value-Pairs*) и в среднем обеспечивает чтение, вставку и удаление за $O(1)$ (в худшем случае $O(n)$).
+
+- **Принцип хеширования:** детерминированная хеш-функция переводит ключ в целое число (*Hashwert*); выражение `hash(key) mod m` определяет индекс корзины (*Bucket*) в массиве размера $m$.
+- **Обработка коллизий** (два разных ключа дают один индекс):
+  - **Separate Chaining (метод цепочек):** каждая корзина хранит связный список (или при превышении порога сбалансированное дерево) всех совпавших элементов.
+  - **Open Addressing (открытая адресация):** все элементы хранятся прямо в массиве; при занятой ячейке по заданному правилу (например, *Linear Probing*) ищется следующая свободная.
+
+### NOTE
+Справочный разбор без попытки ответа. Ключевые термины IHK: Key-Value-Pairs, $O(1)$ / $O(n)$, Hashfunktion, `mod m`, Bucket, Separate Chaining, Open Addressing (Linear Probing).
+
+<!-- card -->
+topic: wirtschaft
+slug: earned-value-analyse-projektstand
+tags: [ap1, wirtschaft, projektmanagement, eva, kennzahlen]
+score: 1.5/6
+
+## Ein IT-Projekt hat ein Budget von 200.000 Euro und soll in 8 Monaten abgeschlossen sein. Nach 4 Monaten sind 120.000 Euro ausgegeben, aber nur 40% der Arbeit erledigt. Bewerten Sie den Projektstand mit der Earned-Value-Analyse.
+
+### DE
+Bei linearer Planung ($BAC = 200.000\text{ €}$, Monat 4 von 8):
+- $PV = 200.000 \cdot 0{,}50 = 100.000\text{ €}$, $AC = 120.000\text{ €}$, $EV = 200.000 \cdot 0{,}40 = 80.000\text{ €}$.
+- **Kosten:** $CV = EV - AC = -40.000\text{ €}$, $CPI = \frac{EV}{AC} \approx 0{,}67$ ($< 1 \Rightarrow$ **Kostenüberschreitung**).
+- **Termin:** $SV = EV - PV = -20.000\text{ €}$, $SPI = \frac{EV}{PV} = 0{,}80$ ($< 1 \Rightarrow$ **Terminverzug**).
+- **Prognose:** $EAC = \frac{BAC}{CPI} = 300.000\text{ €}$ ($VAC = BAC - EAC = -100.000\text{ €}$). Das Projekt ist kritisch (zu teuer und zu langsam).
+
+### RU
+При линейном плане ($BAC = 200.000\text{ €}$, 4-й месяц из 8):
+- $PV = 200.000 \cdot 0{,}50 = 100.000\text{ €}$, $AC = 120.000\text{ €}$, $EV = 200.000 \cdot 0{,}40 = 80.000\text{ €}$.
+- **Затраты:** $CV = EV - AC = -40.000\text{ €}$, $CPI = \frac{EV}{AC} \approx 0{,}67$ ($< 1 \Rightarrow$ **перерасход**).
+- **Сроки:** $SV = EV - PV = -20.000\text{ €}$, $SPI = \frac{EV}{PV} = 0{,}80$ ($< 1 \Rightarrow$ **отставание от графика**).
+- **Прогноз:** $EAC = \frac{BAC}{CPI} = 300.000\text{ €}$ ($VAC = BAC - EAC = -100.000\text{ €}$). Статус критический (дороже и медленнее плана).
+
+### NOTE
+Итог: 1,5 / 6 (25 %). PV, AC, EV и CV, SV: 1/2 — верны доли 50 % / 60 % / 40 %, нет терминов EVA и сумм. Индексы CPI и SPI: 0,5/2 — посчитано обратное отношение 150 % ($AC/EV$), нет $CPI \approx 0{,}67$ и $SPI = 0{,}80$. Прогноз EAC и статус: 0/2.
+
+<!-- card -->
+topic: netzwerk
+slug: netzwerkdiagnose-cli-tools
+tags: [ap1, netzwerk, troubleshooting, cli, dns]
+score: 1.5/6
+
+## Ein Mitarbeiter klagt über langsames Internet. Beschreiben Sie systematisch, wie Sie das Netzwerkproblem mit Kommandozeilen-Tools diagnostizieren würden.
+
+### DE
+Systematische Prüfung (von lokal nach extern):
+1. `ipconfig /all`: IP-Adresse, Subnetzmaske, Standardgateway und DNS-Server prüfen.
+2. `ping 127.0.0.1`: lokalen TCP/IP-Stack testen.
+3. `ping <Standardgateway>`: LAN-/WLAN-Strecke bis zum Router auf Latenz und Paketverlust prüfen.
+4. `ping 8.8.8.8`: externe IP-Erreichbarkeit, Latenz und Paketverlust ohne DNS testen.
+5. `nslookup google.com`: DNS-Namensauflösung getrennt prüfen.
+6. `tracert 8.8.8.8` (bzw. `pathping 8.8.8.8`): Hop bestimmen, ab dem hohe Latenzen oder Paketverluste auftreten.
+
+### RU
+Систематическая проверка (от локального к внешнему):
+1. `ipconfig /all`: проверить IP-адрес, маску подсети, основной шлюз и DNS-серверы.
+2. `ping 127.0.0.1`: проверить локальный стек TCP/IP.
+3. `ping <Standardgateway>`: проверить участок LAN/WLAN до маршрутизатора на задержку и потерю пакетов.
+4. `ping 8.8.8.8`: проверить внешнюю IP-доступность, задержку и потерю пакетов без DNS.
+5. `nslookup google.com`: отдельно проверить разрешение DNS-имён.
+6. `tracert 8.8.8.8` (или `pathping 8.8.8.8`): определить узел маршрута (*Hop*), начиная с которого растут задержка или потери пакетов.
+
+### NOTE
+Итог: 1,5 / 6 (25 %). Локальная конфигурация и LAN: 0,5/2 — назван `ipconfig` без `/all`, нет `127.0.0.1` и Standardgateway. Разделение IP и DNS: 1/2 — `google.com` и `8.8.8.8` объединены через `oder`. Анализ маршрута (`tracert` / `pathping`): 0/2.

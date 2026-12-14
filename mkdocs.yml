@@ -33,20 +33,26 @@ nav:
   - Algorithmen:
       - Big O Zeitkomplexitaet: algorithmen/big-o-zeitkomplexitaet.md
       - Bubble Vs Merge Sort: algorithmen/bubble-vs-merge-sort.md
+      - Hashmap Hashing Kollisionen: algorithmen/hashmap-hashing-kollisionen.md
   - Datenbanken:
       - Acid Eigenschaften Transaktionen: datenbanken/acid-eigenschaften-transaktionen.md
+      - Sql Ddl Dml Dcl: datenbanken/sql-ddl-dml-dcl.md
   - Netzwerk:
       - Vlan Access Trunk: netzwerk/vlan-access-trunk.md
       - Nat Pat Ipv4: netzwerk/nat-pat-ipv4.md
       - Social Engineering Methoden Gegenmassnahmen: netzwerk/social-engineering-methoden-gegenmassnahmen.md
       - Firewall Paketfilter Stateful Application: netzwerk/firewall-paketfilter-stateful-application.md
       - Mfa Faktorkategorien: netzwerk/mfa-faktorkategorien.md
+      - Tcp Udp Ports Und Udp Vs Tcp: netzwerk/tcp-udp-ports-und-udp-vs-tcp.md
+      - Netzwerkdiagnose Cli Tools: netzwerk/netzwerkdiagnose-cli-tools.md
   - Softwareentwicklung:
       - Container Vs Vm: softwareentwicklung/container-vs-vm.md
       - Backup 3 2 1 Und Backup Arten: softwareentwicklung/backup-3-2-1-und-backup-arten.md
       - Raid 1 5 10 Kapazitaet: softwareentwicklung/raid-1-5-10-kapazitaet.md
       - Compiler Vs Interpreter: softwareentwicklung/compiler-vs-interpreter.md
       - Kanban Vs Scrum Kernprinzipien: softwareentwicklung/kanban-vs-scrum-kernprinzipien.md
+      - Wasserfall Vs Scrum: softwareentwicklung/wasserfall-vs-scrum.md
   - Wirtschaft:
       - Dsgvo Grundsaetze Verantwortlicher Auftragsverarbeiter: wirtschaft/dsgvo-grundsaetze-verantwortlicher-auftragsverarbeiter.md
+      - Earned Value Analyse Projektstand: wirtschaft/earned-value-analyse-projektstand.md
   - Tags: tags.md
