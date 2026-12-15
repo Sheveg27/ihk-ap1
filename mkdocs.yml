@@ -27,9 +27,11 @@ markdown_extensions:
 
 extra_javascript:
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+  - assets/js/trainer.js
 
 nav:
   - Start: index.md
+  - Trainer: trainer.md
   - Algorithmen:
       - Big O Zeitkomplexitaet: algorithmen/big-o-zeitkomplexitaet.md
       - Bubble Vs Merge Sort: algorithmen/bubble-vs-merge-sort.md
