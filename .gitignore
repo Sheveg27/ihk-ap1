@@ -3,7 +3,8 @@ site/
 __pycache__/
 *.py[cod]
 .idea/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
 
-notes.local.md
-notes-batch-*.md
 inbox-batch-*.md

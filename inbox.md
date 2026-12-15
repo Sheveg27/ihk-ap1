@@ -341,7 +341,6 @@ Kernprinzipien (Praktiken) von Kanban:
 topic: netzwerk
 slug: tcp-udp-ports-und-udp-vs-tcp
 tags: [ap1, netzwerk, tcp, udp, ports]
-score: 2.5/6
 
 ## Nennen Sie fünf wichtige TCP- und UDP-Portnummern mit dem zugehörigen Dienst. Wann wird UDP statt TCP bevorzugt?
 
@@ -363,14 +362,10 @@ score: 2.5/6
 
 **UDP вместо TCP:** UDP работает **без установления соединения**, без 3-Way-Handshake, подтверждений доставки и повторной отправки. Его выбирают, когда **низкая задержка** и малые накладные расходы важнее потери отдельных пакетов (например, VoIP, стриминг, онлайн-игры, DNS).
 
-### NOTE
-Итог: 2,5 / 6 (41,7 %). Пять портов: 0,5/3 — `443` ошибочно отнесён к почте (это HTTPS), для `8080` не указаны протокол и служба, ещё 3 порта отсутствуют. UDP вместо TCP: 2/3 — верны отсутствие подтверждения и примеры; не названы 3-Way-Handshake, Retransmission и низкая задержка.
-
 <!-- card -->
 topic: softwareentwicklung
 slug: wasserfall-vs-scrum
 tags: [ap1, softwareentwicklung, projektmanagement, wasserfall, scrum]
-score: 4/6
 
 ## Vergleichen Sie das Wasserfallmodell und Scrum. Nennen Sie jeweils Vor- und Nachteile und wann welches Modell geeignet ist.
 
@@ -382,14 +377,10 @@ score: 4/6
 - **Wasserfallmodell (последовательная модель):** фазы (*анализ, проектирование, реализация, тестирование, эксплуатация*) идут строго друг за другом. *Плюсы:* чёткие вехи, хорошая планируемость бюджета, сроков и документации. *Минусы:* низкая гибкость при поздних правках, ошибки часто выявляются поздно на тестировании. *Подходит:* стабильные, чётко заданные требования и регламентированные/стандартные проекты.
 - **Scrum (итеративно-инкрементальная модель):** разработка короткими **спринтами** (1–4 недели) с чёткими ролями (*Product Owner*, *Scrum Master*, *Developers*). *Плюсы:* быстрая адаптация к новым требованиям, ранняя обратная связь заказчика и рабочие инкременты. *Минусы:* сложнее прогнозировать итоговый бюджет и срок, высокие затраты на коммуникацию. *Подходит:* сложные проекты с неясными или часто меняющимися требованиями.
 
-### NOTE
-Итог: 4 / 6 (66,7 %). Сравнение моделей: 1/2 — нет явного противопоставления последовательных фаз и итеративных спринтов. Плюсы и минусы: 1,5/2 — ответственности в Scrum на самом деле чётко разграничены. Применимость: 1,5/2 — привязка Wasserfall к авторитарному стилю руководства неточна.
-
 <!-- card -->
 topic: datenbanken
 slug: sql-ddl-dml-dcl
 tags: [ap1, datenbanken, sql, ddl, dml, dcl]
-score: 2.5/6
 
 ## Erklären Sie den Unterschied zwischen DDL, DML und DCL in SQL und nennen Sie jeweils zwei Befehle.
 
@@ -403,14 +394,10 @@ score: 2.5/6
 - **DML (Data Manipulation Language):** добавляет, изменяет или удаляет **записи** в таблицах (`SELECT` обычно выделяют отдельно в DQL). Команды: `INSERT`, `DELETE` (также `UPDATE`).
 - **DCL (Data Control Language):** управляет **правами доступа** пользователей и ролей к объектам базы данных. Команды: `GRANT`, `REVOKE`.
 
-### NOTE
-Итог: 2,5 / 6 (41,7 %). DDL: 1/2 — верны расшифровка и `CREATE`, нет пояснения о схеме и второй команды. DML: 1,5/2 — верны расшифровка, `INSERT` и `DELETE`, нет пояснения о записях. DCL: 0/2 — ответ отсутствует.
-
 <!-- card -->
 topic: algorithmen
 slug: hashmap-hashing-kollisionen
 tags: [ap1, algorithmen, datenstrukturen, hashmap, hashing]
-score: —
 
 ## Was ist eine HashMap? Erklären Sie das Prinzip des Hashings und wie Kollisionen behandelt werden können.
 
@@ -430,14 +417,10 @@ Eine **HashMap** speichert eindeutige Schlüssel-Wert-Paare (*Key-Value-Pairs*) 
   - **Separate Chaining (метод цепочек):** каждая корзина хранит связный список (или при превышении порога сбалансированное дерево) всех совпавших элементов.
   - **Open Addressing (открытая адресация):** все элементы хранятся прямо в массиве; при занятой ячейке по заданному правилу (например, *Linear Probing*) ищется следующая свободная.
 
-### NOTE
-Справочный разбор без попытки ответа. Ключевые термины IHK: Key-Value-Pairs, $O(1)$ / $O(n)$, Hashfunktion, `mod m`, Bucket, Separate Chaining, Open Addressing (Linear Probing).
-
 <!-- card -->
 topic: wirtschaft
 slug: earned-value-analyse-projektstand
 tags: [ap1, wirtschaft, projektmanagement, eva, kennzahlen]
-score: 1.5/6
 
 ## Ein IT-Projekt hat ein Budget von 200.000 Euro und soll in 8 Monaten abgeschlossen sein. Nach 4 Monaten sind 120.000 Euro ausgegeben, aber nur 40% der Arbeit erledigt. Bewerten Sie den Projektstand mit der Earned-Value-Analyse.
 
@@ -455,14 +438,10 @@ Bei linearer Planung ($BAC = 200.000\text{ €}$, Monat 4 von 8):
 - **Сроки:** $SV = EV - PV = -20.000\text{ €}$, $SPI = \frac{EV}{PV} = 0{,}80$ ($< 1 \Rightarrow$ **отставание от графика**).
 - **Прогноз:** $EAC = \frac{BAC}{CPI} = 300.000\text{ €}$ ($VAC = BAC - EAC = -100.000\text{ €}$). Статус критический (дороже и медленнее плана).
 
-### NOTE
-Итог: 1,5 / 6 (25 %). PV, AC, EV и CV, SV: 1/2 — верны доли 50 % / 60 % / 40 %, нет терминов EVA и сумм. Индексы CPI и SPI: 0,5/2 — посчитано обратное отношение 150 % ($AC/EV$), нет $CPI \approx 0{,}67$ и $SPI = 0{,}80$. Прогноз EAC и статус: 0/2.
-
 <!-- card -->
 topic: netzwerk
 slug: netzwerkdiagnose-cli-tools
 tags: [ap1, netzwerk, troubleshooting, cli, dns]
-score: 1.5/6
 
 ## Ein Mitarbeiter klagt über langsames Internet. Beschreiben Sie systematisch, wie Sie das Netzwerkproblem mit Kommandozeilen-Tools diagnostizieren würden.
 
@@ -483,6 +462,3 @@ Systematische Prüfung (von lokal nach extern):
 4. `ping 8.8.8.8`: проверить внешнюю IP-доступность, задержку и потерю пакетов без DNS.
 5. `nslookup google.com`: отдельно проверить разрешение DNS-имён.
 6. `tracert 8.8.8.8` (или `pathping 8.8.8.8`): определить узел маршрута (*Hop*), начиная с которого растут задержка или потери пакетов.
-
-### NOTE
-Итог: 1,5 / 6 (25 %). Локальная конфигурация и LAN: 0,5/2 — назван `ipconfig` без `/all`, нет `127.0.0.1` и Standardgateway. Разделение IP и DNS: 1/2 — `google.com` и `8.8.8.8` объединены через `oder`. Анализ маршрута (`tracert` / `pathping`): 0/2.
