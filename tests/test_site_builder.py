@@ -1,6 +1,8 @@
 """Core unit, architecture boundary, and end-to-end CLI tests for `ap1_site`."""
 
 import ast
+import json
+import re
 from pathlib import Path
 
 import pytest
@@ -13,6 +15,11 @@ from ap1_site.domain.models import Card, CardCatalog, CardKey
 from ap1_site.infrastructure.persistence.inbox_reader import InboxCardSource
 from ap1_site.infrastructure.persistence.site_writer import FileSystemSiteRepository
 from ap1_site.presentation.formatters.card_page import format_card_page
+from ap1_site.presentation.formatters.trainer_hub import (
+    TRAINER_SCHEMA_VERSION,
+    TrainerCardDto,
+    format_trainer_hub_page,
+)
 
 _PACKAGE_ROOT = Path(__file__).resolve().parents[1] / "src" / "ap1_site"
 _FORBIDDEN_LAYER_IMPORTS: dict[str, frozenset[str]] = {
@@ -399,6 +406,52 @@ def test_format_card_page_renders_front_matter_and_bilingual_tabs() -> None:
     assert rendered == expected
 
 
+def test_format_trainer_hub_page_embeds_escaped_json_catalog() -> None:
+    first = _make_card(
+        key="netzwerk/xss-filter",
+        tags=("ap1", "netzwerk"),
+        question="Was bedeutet </script> & $O(n^2)$?",
+    )
+    second = _make_card(
+        key="algorithmen/big-o",
+        tags=("ap1", "algorithmen"),
+        question="Was beschreibt Big-O?",
+    )
+    catalog = CardCatalog(cards=(first, second))
+
+    dto = TrainerCardDto.from_card(first)
+    rendered = format_trainer_hub_page(catalog)
+    script_match = re.search(
+        r'<script id="ap1-trainer-data" type="application/json">(.*?)</script>',
+        rendered,
+        re.DOTALL,
+    )
+
+    assert dto == TrainerCardDto(
+        key="netzwerk/xss-filter",
+        topic="netzwerk",
+        slug="xss-filter",
+        question="Was bedeutet </script> & $O(n^2)$?",
+        tags=("ap1", "netzwerk"),
+    )
+    assert 'id="ap1-trainer-root"' in rendered
+    assert script_match is not None
+
+    raw_json = script_match.group(1)
+    assert "<" not in raw_json
+    assert ">" not in raw_json
+    assert "&" not in raw_json
+    assert "$" not in raw_json
+    assert "\n" not in raw_json
+
+    payload = json.loads(raw_json)
+    assert payload["version"] == TRAINER_SCHEMA_VERSION
+    assert payload["topics"] == ["algorithmen", "netzwerk"]
+    assert payload["tags"] == ["algorithmen", "ap1", "netzwerk"]
+    assert payload["cards"][0]["key"] == "netzwerk/xss-filter"
+    assert payload["cards"][0]["question"] == "Was bedeutet </script> & $O(n^2)$?"
+
+
 def test_cli_end_to_end_builds_cards_prunes_orphans_and_updates_nav(
     tmp_path: Path,
     capsys: pytest.CaptureFixture[str],
@@ -448,8 +501,11 @@ def test_cli_end_to_end_builds_cards_prunes_orphans_and_updates_nav(
     assert not (docs_dir / "netzwerk" / "orphan.md").exists()
     tags_text = (docs_dir / "tags.md").read_text(encoding="utf-8")
     assert tags_text == "# Tags\n\n<!-- material/tags -->\n"
+    trainer_text = (docs_dir / "trainer.md").read_text(encoding="utf-8")
+    assert 'id="ap1-trainer-data"' in trainer_text
 
     mkdocs_text = mkdocs_file.read_text(encoding="utf-8")
+    assert "  - Start: index.md\n  - Trainer: trainer.md\n" in mkdocs_text
     assert "  - Algorithmen:\n      - Big O: algorithmen/big-o.md\n" in mkdocs_text
     assert "  - Netzwerk:\n      - Vlan Access Trunk: netzwerk/vlan-access-trunk.md\n" in (
         mkdocs_text
