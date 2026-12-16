@@ -462,3 +462,209 @@ Systematische Prüfung (von lokal nach extern):
 4. `ping 8.8.8.8`: проверить внешнюю IP-доступность, задержку и потерю пакетов без DNS.
 5. `nslookup google.com`: отдельно проверить разрешение DNS-имён.
 6. `tracert 8.8.8.8` (или `pathping 8.8.8.8`): определить узел маршрута (*Hop*), начиная с которого растут задержка или потери пакетов.
+
+<!-- card -->
+topic: algorithmen
+slug: binaere-vs-lineare-suche
+tags: [ap1, algorithmen, suche, zeitkomplexitaet]
+
+## Was ist der Unterschied zwischen einer binären Suche und einer linearen Suche? Berechnen Sie die maximale Anzahl Vergleiche bei 1024 Elementen.
+
+### DE
+- **Lineare Suche:** prüft Elemente nacheinander (auch für unsortierte Daten geeignet); Worst Case $O(n)$.
+- **Binäre Suche:** setzt sortierte Daten voraus, vergleicht mit dem mittleren Element und halbiert den Suchbereich je Schritt (*Divide and Conquer*); Worst Case $O(\log n)$.
+- **Max. Vergleiche bei $n = 1024$:**
+  - Linear: $1024$ Vergleiche.
+  - Binär: $\lfloor \log_2(1024) \rfloor + 1 = 10 + 1 = 11$ Vergleiche (bei $10$ Halbierungsschritten; $2^{10} = 1024$).
+
+### RU
+- **Линейный поиск (Lineare Suche):** проверяет элементы последовательно (подходит и для неотсортированных данных); Worst Case $O(n)$.
+- **Бинарный поиск (Binäre Suche):** требует отсортированных данных, сравнивает со средним элементом и вдвое сокращает область поиска на каждом шаге (*Divide and Conquer*); Worst Case $O(\log n)$.
+- **Макс. число сравнений при $n = 1024$:**
+  - Линейный: $1024$ сравнения.
+  - Бинарный: $\lfloor \log_2(1024) \rfloor + 1 = 10 + 1 = 11$ сравнений (при $10$ делениях пополам; $2^{10} = 1024$).
+
+<!-- card -->
+topic: systemtechnik
+slug: container-vs-vm
+tags: [ap1, systemtechnik, virtualisierung, docker]
+
+## Erklären Sie den Unterschied zwischen einem Container (z.B. Docker) und einer klassischen virtuellen Maschine. Welche Vorteile bietet Containerisierung?
+
+### DE
+- **Unterschied:** Ein **Container** isoliert Anwendungen auf Betriebssystemebene und teilt sich den **Host-Kernel**. Eine **VM** virtualisiert über einen **Hypervisor** die Hardware und benötigt je Instanz ein eigenes **Gast-Betriebssystem (Gast-OS)** samt eigenem Kernel.
+- **Vorteile:** geringerer **Ressourcenverbrauch (Overhead)**, **schnellere Startzeiten**, hohe **Portabilität** (einheitliches Image über Umgebungen hinweg) und einfachere **Skalierbarkeit**.
+
+### RU
+- **Различие:** **Контейнер** изолирует приложения на уровне ОС и использует общий **Host-Kernel**. **VM** через **Hypervisor** виртуализирует оборудование и требует для каждого экземпляра собственную **гостевую ОС (Gast-OS)** с отдельным ядром.
+- **Преимущества:** меньшее **потребление ресурсов (Overhead)**, **быстрый старт**, высокая **портативность** (единый образ для разных сред) и более простое **масштабирование**.
+
+<!-- card -->
+topic: bwl
+slug: amortisationszeit-kumulationsmethode
+tags: [ap1, bwl, wirtschaftlichkeit, amortisation]
+
+## Berechnen Sie die Amortisationszeit: Eine neue Software kostet 60.000 Euro. Die jährlichen Einsparungen betragen 18.000 Euro im ersten Jahr, 22.000 Euro im zweiten Jahr und 25.000 Euro ab dem dritten Jahr.
+
+### DE
+**Kumulationsmethode** (ungleichmäßige Einsparungen):
+- **Jahr 1:** $18.000\,\text{€}$ (Rest: $60.000 - 18.000 = 42.000\,\text{€}$)
+- **Jahr 2:** $18.000 + 22.000 = 40.000\,\text{€}$ (Rest: $60.000 - 40.000 = 20.000\,\text{€}$)
+- **Jahr 3 (anteilig):** $\frac{20.000\,\text{€}}{25.000\,\text{€}} = 0{,}8\text{ Jahre} = 0{,}8 \cdot 12 = 9{,}6\text{ Monate}$
+- **Amortisationszeit:** **$2{,}8\text{ Jahre}$** (bzw. **$2\text{ Jahre und }9{,}6\text{ Monate}$** / **$33{,}6\text{ Monate}$**, aufgerundet $34\text{ Monate}$).
+
+### RU
+**Метод накопления (Kumulationsmethode)** (неравномерная экономия):
+- **Год 1:** $18.000\,\text{€}$ (остаток: $60.000 - 18.000 = 42.000\,\text{€}$)
+- **Год 2:** $18.000 + 22.000 = 40.000\,\text{€}$ (остаток: $60.000 - 40.000 = 20.000\,\text{€}$)
+- **Год 3 (пропорционально):** $\frac{20.000\,\text{€}}{25.000\,\text{€}} = 0{,}8\text{ года} = 0{,}8 \cdot 12 = 9{,}6\text{ мес.}$
+- **Срок окупаемости (Amortisationszeit):** **$2{,}8\text{ года}$** (или **$2\text{ года и }9{,}6\text{ мес.}$** / **$33{,}6\text{ мес.}$**, с округлением вверх $34\text{ мес.}$).
+
+<!-- card -->
+topic: hardware
+slug: uefi-bootvorgang-vs-bios
+tags: [ap1, hardware, uefi, bios]
+
+## Beschreiben Sie die vier Hauptphasen des Bootvorgangs eines PCs mit UEFI-Firmware. Welchen Vorteil bietet UEFI gegenüber dem klassischen BIOS?
+
+### DE
+**Vier Hauptphasen:**
+1. **Einschalten & POST (Firmware-Phase):** UEFI führt den Selbsttest (*Power-On Self-Test*) durch, initialisiert Hardware (CPU, RAM) und lädt Basis-Treiber.
+2. **Boot-Manager & Bootloader:** UEFI liest die **EFI-Systempartition (ESP)**, prüft ggf. Signaturen (**Secure Boot**) und startet den OS-Bootloader.
+3. **Kernel-Start:** Der Bootloader lädt den **Betriebssystem-Kernel** (samt Treibern) in den RAM und übergibt die Kontrolle.
+4. **OS-Start (User Space):** Der Kernel startet Systemdienste sowie Benutzeroberfläche und gibt das System zur Anmeldung frei.
+
+**Vorteile gegenüber BIOS:** **Secure Boot** (Schutz vor manipulierten Bootloadern), **GPT-Unterstützung** (Datenträger > 2 TB statt MBR-Limit), **grafische Oberfläche mit Maussteuerung**, schnellere Bootzeiten sowie native 64-Bit- und Netzwerk-/Treiberunterstützung.
+
+### RU
+**Четыре основные фазы:**
+1. **Включение и POST (фаза прошивки):** UEFI выполняет самотестирование (*Power-On Self-Test*), инициализирует оборудование (CPU, RAM) и загружает базовые драйверы.
+2. **Boot-Manager и Bootloader:** UEFI читает **EFI-Systempartition (ESP)**, при необходимости проверяет подписи (**Secure Boot**) и запускает загрузчик ОС.
+3. **Запуск ядра (Kernel-Start):** загрузчик помещает **ядро ОС** (вместе с драйверами) в RAM и передаёт ему управление.
+4. **Запуск ОС (User Space):** ядро запускает системные службы и пользовательский интерфейс, после чего открывается вход в систему.
+
+**Преимущества перед BIOS:** **Secure Boot** (защита от подменённых загрузчиков), поддержка **GPT** (диски > 2 TB вместо лимита MBR), **графический интерфейс с управлением мышью**, более быстрая загрузка, нативная 64-битная архитектура и поддержка сети/драйверов до старта ОС.
+
+<!-- card -->
+topic: netzwerk
+slug: wlan-standards-wifi-5-vs-6
+tags: [ap1, netzwerk, wlan, ieee-802-11]
+
+## Welche WLAN-Standards kennen Sie? Vergleichen Sie Wi-Fi 5 und Wi-Fi 6 hinsichtlich Frequenzband, maximaler Datenrate und einer Schlüsseltechnologie.
+
+### DE
+- **WLAN-Standards (IEEE 802.11):** **802.11n** (Wi-Fi 4), **802.11ac** (Wi-Fi 5), **802.11ax** (Wi-Fi 6 / 6E), **802.11be** (Wi-Fi 7). *(Älter: a/b/g.)*
+- **Vergleich Wi-Fi 5 vs. Wi-Fi 6:**
+
+| Merkmal | Wi-Fi 5 (802.11ac) | Wi-Fi 6 (802.11ax) |
+| :--- | :--- | :--- |
+| **Frequenzband** | nur $5\text{ GHz}$ | $2{,}4\text{ GHz}$ und $5\text{ GHz}$ *(6E: $+6\text{ GHz}$)* |
+| **Max. Datenrate** | bis ca. $6{,}9\text{ Gbit/s}$ | bis ca. $9{,}6\text{ Gbit/s}$ |
+| **Schlüsseltechnologie** | **MU-MIMO** (nur Downlink), 256-QAM | **OFDMA**, **BSS Coloring** (weniger Interferenzen), TWT, MU-MIMO (Up-/Downlink), 1024-QAM |
+
+### RU
+- **Стандарты WLAN (IEEE 802.11):** **802.11n** (Wi-Fi 4), **802.11ac** (Wi-Fi 5), **802.11ax** (Wi-Fi 6 / 6E), **802.11be** (Wi-Fi 7). *(Устаревшие: a/b/g.)*
+- **Сравнение Wi-Fi 5 и Wi-Fi 6:**
+
+| Параметр | Wi-Fi 5 (802.11ac) | Wi-Fi 6 (802.11ax) |
+| :--- | :--- | :--- |
+| **Частотный диапазон** | только $5\text{ GHz}$ | $2{,}4\text{ GHz}$ и $5\text{ GHz}$ *(6E: $+6\text{ GHz}$)* |
+| **Макс. скорость** | до ~ $6{,}9\text{ Gbit/s}$ | до ~ $9{,}6\text{ Gbit/s}$ |
+| **Ключевая технология** | **MU-MIMO** (только Downlink), 256-QAM | **OFDMA**, **BSS Coloring** (меньше помех), TWT, MU-MIMO (Up-/Downlink), 1024-QAM |
+
+<!-- card -->
+topic: netzwerk
+slug: proxy-forward-vs-reverse
+tags: [ap1, netzwerk, proxy, it-sicherheit]
+
+## Was ist ein Proxy-Server? Unterscheiden Sie Forward-Proxy und Reverse-Proxy anhand ihrer Funktion und Einsatzzwecke.
+
+### DE
+- **Proxy-Server:** vermittelnder Server (*Stellvertreter*), der Anfragen zwischen Client und Zielserver entgegennimmt, prüft, ggf. zwischenspeichert (**Caching**) und stellvertretend weiterleitet.
+- **Forward-Proxy:** steht **vor den Clients** und vertritt diese nach außen (verbirgt Client-IPs). **Zwecke:** Anonymität, **Zugriffskontrolle/Content-Filterung**, Caching, Protokollierung.
+- **Reverse-Proxy:** steht **vor den Backend-Servern** und vertritt diese nach außen (verbirgt interne Serverstruktur). **Zwecke:** **Load Balancing** (Lastverteilung), **DDoS-/WAF-Schutz**, **TLS-/SSL-Terminierung**, Caching.
+
+### RU
+- **Прокси-сервер (Proxy-Server):** сервер-посредник (*Stellvertreter*), который принимает запросы между клиентом и целевым сервером, проверяет их, при необходимости кэширует (**Caching**) и пересылает от своего имени.
+- **Forward-Proxy:** стоит **перед клиентами** и представляет их вовне (скрывает IP клиентов). **Цели:** анонимность, **контроль доступа / фильтрация контента**, кэширование, логирование.
+- **Reverse-Proxy:** стоит **перед backend-серверами** и представляет их вовне (скрывает внутреннюю структуру серверов). **Цели:** **Load Balancing** (балансировка нагрузки), **защита от DDoS / WAF**, **TLS-/SSL-терминация**, кэширование.
+
+<!-- card -->
+topic: hardware
+slug: usb-3-2-gen-vergleich
+tags: [ap1, hardware, usb, schnittstellen]
+
+## Erklären Sie den Unterschied zwischen USB 3.2 Gen 1, Gen 2 und Gen 2x2. Welche maximalen Datenraten werden jeweils erreicht?
+
+### DE
+- **USB 3.2 Gen 1** *(ehem. USB 3.0)*: $1\text{ Lane}$, 8b/10b-Kodierung, max. **$5\text{ Gbit/s}$**.
+- **USB 3.2 Gen 2** *(ehem. USB 3.1 Gen 2)*: $1\text{ Lane}$, effizientere 128b/132b-Kodierung, max. **$10\text{ Gbit/s}$**.
+- **USB 3.2 Gen 2x2:** **$2\text{ Lanes}$** à $10\text{ Gbit/s}$ (nur mit **USB-C**), max. **$20\text{ Gbit/s}$**.
+
+### RU
+- **USB 3.2 Gen 1** *(бывш. USB 3.0)*: $1\text{ Lane}$, кодирование 8b/10b, макс. **$5\text{ Gbit/s}$**.
+- **USB 3.2 Gen 2** *(бывш. USB 3.1 Gen 2)*: $1\text{ Lane}$, более эффективное кодирование 128b/132b, макс. **$10\text{ Gbit/s}$**.
+- **USB 3.2 Gen 2x2:** **$2\text{ Lanes}$** по $10\text{ Gbit/s}$ (только с **USB-C**), макс. **$20\text{ Gbit/s}$**.
+
+<!-- card -->
+topic: it-sicherheit
+slug: cia-triade
+tags: [ap1, it-sicherheit, cia-triade, schutzziele]
+
+## Erklären Sie die CIA-Triade der Informationssicherheit und geben Sie zu jedem Schutzziel ein konkretes Beispiel aus dem Unternehmensalltag.
+
+### DE
+- **Vertraulichkeit (*Confidentiality*):** Daten sind nur für befugte Personen zugänglich (Schutz vor unbefugter Kenntnisnahme). *Beispiel:* Personal- und Gehaltsdaten sind verschlüsselt und nur per **2FA** und Rollenkonzept für die Personalabteilung abrufbar.
+- **Integrität (*Integrity*):** Daten bleiben vollständig, korrekt und unverfälscht; Änderungen sind nachvollziehbar. *Beispiel:* Digitale Rechnungen und Überweisungen werden mittels **Prüfsumme (Hash)** oder **digitaler Signatur** gegen Manipulation geschützt.
+- **Verfügbarkeit (*Availability*):** IT-Systeme und Daten stehen bei Bedarf zuverlässig bereit. *Beispiel:* **RAID**, **USV** und regelmäßige **Backups** sichern den unterbrechungsfreien Zugriff auf das ERP-System.
+
+### RU
+- **Конфиденциальность (*Vertraulichkeit / Confidentiality*):** данные доступны только уполномоченным лицам (защита от несанкционированного доступа). *Пример:* кадровые и зарплатные данные зашифрованы и доступны только отделу кадров по ролевой модели и **2FA**.
+- **Целостность (*Integrität / Integrity*):** данные остаются полными, корректными и неизменёнными; изменения отслеживаются. *Пример:* электронные счета и переводы защищаются от подделки с помощью **хеша (Prüfsumme)** или **цифровой подписи**.
+- **Доступность (*Verfügbarkeit / Availability*):** ИТ-системы и данные надёжно доступны тогда, когда они нужны. *Пример:* **RAID**, **ИБП (USV)** и регулярные **резервные копии (Backups)** обеспечивают бесперебойную работу ERP-системы.
+
+<!-- card -->
+topic: bwl
+slug: nutzwertanalyse-server
+tags: [ap1, bwl, nutzwertanalyse, beschaffung]
+
+## Führen Sie eine Nutzwertanalyse durch: Server A (Preis: 8, Performance: 9, Support: 6), Server B (Preis: 6, Performance: 7, Support: 9). Gewichtung: Preis 40%, Performance 35%, Support 25%.
+
+### DE
+**Prüfung Gewichtung:** $40\,\% + 35\,\% + 25\,\% = 100\,\%$
+
+| Kriterium | Gewichtung | Server A (Punkte) | Server A (gewichtet) | Server B (Punkte) | Server B (gewichtet) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Preis | $0{,}40$ | $8$ | $3{,}20$ | $6$ | $2{,}40$ |
+| Performance | $0{,}35$ | $9$ | $3{,}15$ | $7$ | $2{,}45$ |
+| Support | $0{,}25$ | $6$ | $1{,}50$ | $9$ | $2{,}25$ |
+| **Gesamtnutzwert** | **$1{,}00$** | — | **$7{,}85$** | — | **$7{,}10$** |
+
+**Ergebnis:** **Server A** ist zu wählen, da er den höheren Gesamtnutzwert erreicht ($7{,}85 > 7{,}10$).
+
+### RU
+**Проверка весов:** $40\,\% + 35\,\% + 25\,\% = 100\,\%$
+
+| Критерий | Вес | Server A (баллы) | Server A (взвешенно) | Server B (баллы) | Server B (взвешенно) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Цена (Preis) | $0{,}40$ | $8$ | $3{,}20$ | $6$ | $2{,}40$ |
+| Производительность (Performance) | $0{,}35$ | $9$ | $3{,}15$ | $7$ | $2{,}45$ |
+| Поддержка (Support) | $0{,}25$ | $6$ | $1{,}50$ | $9$ | $2{,}25$ |
+| **Итоговая полезность (Gesamtnutzwert)** | **$1{,}00$** | — | **$7{,}85$** | — | **$7{,}10$** |
+
+**Вывод:** следует выбрать **Server A**, так как его итоговая полезность выше ($7{,}85 > 7{,}10$).
+
+<!-- card -->
+topic: programmierung
+slug: compiler-vs-interpreter
+tags: [ap1, programmierung, compiler, interpreter]
+
+## Erläutern Sie den Unterschied zwischen einem Compiler und einem Interpreter. Nennen Sie jeweils zwei Programmiersprachen als Beispiel.
+
+### DE
+- **Compiler:** übersetzt den gesamten Quellcode **vor der Ausführung** in eine ausführbare Maschinencode-Datei. Fehler fallen vor dem Start auf; höhere Laufzeitgeschwindigkeit, aber plattformabhängiges Ergebnis. *Beispiele:* **C**, **C++** *(auch Rust, Go)*.
+- **Interpreter:** liest, übersetzt und führt den Quellcode **zur Laufzeit** schrittweise (Zeile für Zeile bzw. Anweisung für Anweisung) aus. Fehler treten erst bei Erreichen der Zeile auf; langsamer, aber plattformunabhängig (sofern Interpreter vorhanden). *Beispiele:* **Python**, **JavaScript** *(auch PHP, Ruby)*.
+
+### RU
+- **Compiler (компилятор):** переводит весь исходный код **до запуска** в исполняемый файл с машинным кодом. Ошибки выявляются до старта; выше скорость работы, но результат зависит от платформы. *Примеры:* **C**, **C++** *(также Rust, Go)*.
+- **Interpreter (интерпретатор):** читает, переводит и выполняет код **во время работы (zur Laufzeit)** пошагово (строка за строкой / инструкция за инструкцией). Ошибки проявляются при достижении строки; медленнее, но не зависит от платформы (при наличии интерпретатора). *Примеры:* **Python**, **JavaScript** *(также PHP, Ruby)*.

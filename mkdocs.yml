@@ -36,9 +36,18 @@ nav:
       - Big O Zeitkomplexitaet: algorithmen/big-o-zeitkomplexitaet.md
       - Bubble Vs Merge Sort: algorithmen/bubble-vs-merge-sort.md
       - Hashmap Hashing Kollisionen: algorithmen/hashmap-hashing-kollisionen.md
+      - Binaere Vs Lineare Suche: algorithmen/binaere-vs-lineare-suche.md
+  - Bwl:
+      - Amortisationszeit Kumulationsmethode: bwl/amortisationszeit-kumulationsmethode.md
+      - Nutzwertanalyse Server: bwl/nutzwertanalyse-server.md
   - Datenbanken:
       - Acid Eigenschaften Transaktionen: datenbanken/acid-eigenschaften-transaktionen.md
       - Sql Ddl Dml Dcl: datenbanken/sql-ddl-dml-dcl.md
+  - Hardware:
+      - Uefi Bootvorgang Vs Bios: hardware/uefi-bootvorgang-vs-bios.md
+      - Usb 3 2 Gen Vergleich: hardware/usb-3-2-gen-vergleich.md
+  - It Sicherheit:
+      - Cia Triade: it-sicherheit/cia-triade.md
   - Netzwerk:
       - Vlan Access Trunk: netzwerk/vlan-access-trunk.md
       - Nat Pat Ipv4: netzwerk/nat-pat-ipv4.md
@@ -47,6 +56,10 @@ nav:
       - Mfa Faktorkategorien: netzwerk/mfa-faktorkategorien.md
       - Tcp Udp Ports Und Udp Vs Tcp: netzwerk/tcp-udp-ports-und-udp-vs-tcp.md
       - Netzwerkdiagnose Cli Tools: netzwerk/netzwerkdiagnose-cli-tools.md
+      - Wlan Standards Wifi 5 Vs 6: netzwerk/wlan-standards-wifi-5-vs-6.md
+      - Proxy Forward Vs Reverse: netzwerk/proxy-forward-vs-reverse.md
+  - Programmierung:
+      - Compiler Vs Interpreter: programmierung/compiler-vs-interpreter.md
   - Softwareentwicklung:
       - Container Vs Vm: softwareentwicklung/container-vs-vm.md
       - Backup 3 2 1 Und Backup Arten: softwareentwicklung/backup-3-2-1-und-backup-arten.md
@@ -54,6 +67,8 @@ nav:
       - Compiler Vs Interpreter: softwareentwicklung/compiler-vs-interpreter.md
       - Kanban Vs Scrum Kernprinzipien: softwareentwicklung/kanban-vs-scrum-kernprinzipien.md
       - Wasserfall Vs Scrum: softwareentwicklung/wasserfall-vs-scrum.md
+  - Systemtechnik:
+      - Container Vs Vm: systemtechnik/container-vs-vm.md
   - Wirtschaft:
       - Dsgvo Grundsaetze Verantwortlicher Auftragsverarbeiter: wirtschaft/dsgvo-grundsaetze-verantwortlicher-auftragsverarbeiter.md
       - Earned Value Analyse Projektstand: wirtschaft/earned-value-analyse-projektstand.md
