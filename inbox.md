@@ -668,3 +668,239 @@ tags: [ap1, programmierung, compiler, interpreter]
 ### RU
 - **Compiler (компилятор):** переводит весь исходный код **до запуска** в исполняемый файл с машинным кодом. Ошибки выявляются до старта; выше скорость работы, но результат зависит от платформы. *Примеры:* **C**, **C++** *(также Rust, Go)*.
 - **Interpreter (интерпретатор):** читает, переводит и выполняет код **во время работы (zur Laufzeit)** пошагово (строка за строкой / инструкция за инструкцией). Ошибки проявляются при достижении строки; медленнее, но не зависит от платформы (при наличии интерпретатора). *Примеры:* **Python**, **JavaScript** *(также PHP, Ruby)*.
+
+<!-- card -->
+topic: algorithmen
+slug: big-o-notation
+tags: [ap1, algorithmen, zeitkomplexitaet, big-o]
+
+## Erklären Sie die O-Notation (Big-O) für die Zeitkomplexität. Ordnen Sie die Komplexitäten O(1), O(log n), O(n), O(n log n), O(n²) nach Effizienz.
+
+### DE
+- **Big-O-Notation:** beschreibt die **asymptotische obere Schranke** (meist **Worst Case**) für das Wachstum der Laufzeit bzw. Operationsanzahl eines Algorithmus in Abhängigkeit von der **Eingabegröße $n$** (Konstanten und niedrige Terme entfallen).
+- **Reihenfolge (effizienteste → langsamste):**
+  $$O(1) < O(\log n) < O(n) < O(n \log n) < O(n^2)$$
+
+### RU
+- **Нотация Big-O:** описывает **асимптотическую верхнюю границу** (обычно **Worst Case**) роста времени выполнения или числа операций алгоритма в зависимости от **размера входных данных $n$** (константы и младшие члены отбрасываются).
+- **Порядок (от самой эффективной к самой медленной):**
+  $$O(1) < O(\log n) < O(n) < O(n \log n) < O(n^2)$$
+
+<!-- card -->
+topic: bwl
+slug: tco-total-cost-of-ownership
+tags: [ap1, bwl, tco, kostenarten]
+
+## Was versteht man unter TCO (Total Cost of Ownership)? Welche Kostenarten müssen bei der Anschaffung eines neuen Servers berücksichtigt werden?
+
+### DE
+- **TCO (Total Cost of Ownership):** umfasst sämtliche **direkten und indirekten Kosten** eines IT-Systems über den gesamten **Lebenszyklus** — von der Anschaffung über den Betrieb bis zur Entsorgung (**CapEx** und **OpEx**).
+- **Kostenarten beim Server:**
+  - **Anschaffung & Einführung:** Kaufpreis (Hardware), Lizenzen, Lieferung, Installation/Migration, Schulung.
+  - **Betrieb:** Strom und Kühlung, Rack-/Raumkosten, Wartung/Support, Updates, Backups, Personal/Administration, ggf. Ausfallkosten.
+  - **Stilllegung:** sichere Datenlöschung und fachgerechte Entsorgung.
+
+### RU
+- **TCO (совокупная стоимость владения):** включает все **прямые и косвенные затраты** на ИТ-систему за весь **жизненный цикл** — от приобретения и эксплуатации до утилизации (**CapEx** и **OpEx**).
+- **Виды затрат для сервера:**
+  - **Приобретение и внедрение:** цена покупки (железо), лицензии, доставка, установка/миграция, обучение.
+  - **Эксплуатация:** электроэнергия и охлаждение, место в стойке/помещении, обслуживание/поддержка, обновления, резервное копирование, персонал/администрирование, возможные простои.
+  - **Вывод из эксплуатации:** безопасное удаление данных и надлежащая утилизация.
+
+<!-- card -->
+topic: it-sicherheit
+slug: cia-triade2
+tags: [ap1, it-sicherheit, cia-triade, schutzziele]
+
+## Erklären Sie die CIA-Triade der Informationssicherheit und geben Sie zu jedem Schutzziel ein konkretes Beispiel aus dem Unternehmensalltag.
+
+### DE
+- **Vertraulichkeit (*Confidentiality*):** Daten sind nur für befugte Personen zugänglich (Schutz vor unbefugter Kenntnisnahme). *Beispiel:* Personal- und Gehaltsdaten sind verschlüsselt und nur per **2FA** und Rollenkonzept für die Personalabteilung abrufbar.
+- **Integrität (*Integrity*):** Daten bleiben vollständig, korrekt und unverfälscht; Änderungen sind nachvollziehbar. *Beispiel:* Digitale Rechnungen und Überweisungen werden mittels **Prüfsumme (Hash)** oder **digitaler Signatur** gegen Manipulation geschützt.
+- **Verfügbarkeit (*Availability*):** IT-Systeme und Daten stehen bei Bedarf zuverlässig bereit. *Beispiel:* **RAID**, **USV** sowie regelmäßige, räumlich getrennte **Backups** sichern den Zugriff auf das ERP-System.
+
+### RU
+- **Конфиденциальность (*Vertraulichkeit / Confidentiality*):** данные доступны только уполномоченным лицам (защита от несанкционированного доступа). *Пример:* кадровые и зарплатные данные зашифрованы и доступны только отделу кадров по ролевой модели и **2FA**.
+- **Целостность (*Integrität / Integrity*):** данные остаются полными, корректными и неизменёнными; изменения отслеживаются. *Пример:* электронные счета и переводы защищаются от подделки с помощью **хеша (Prüfsumme)** или **цифровой подписи**.
+- **Доступность (*Verfügbarkeit / Availability*):** ИТ-системы и данные надёжно доступны тогда, когда они нужны. *Пример:* **RAID**, **ИБП (USV)** и регулярные территориально разнесённые **резервные копии (Backups)** обеспечивают доступ к ERP-системе.
+
+<!-- card -->
+topic: zahlensysteme
+slug: hex-zu-dezimal-af3c
+tags: [ap1, zahlensysteme, hexadezimal, dezimal]
+
+## Berechnen Sie: Welcher Dezimalwert entspricht der Hexadezimalzahl 0xAF3C? Zeigen Sie den Lösungsweg.
+
+### DE
+**Stellenwerte:** $A = 10,\; F = 15,\; 3 = 3,\; C = 12$
+
+$$\begin{aligned}
+\text{0xAF3C} &= 10 \cdot 16^3 + 15 \cdot 16^2 + 3 \cdot 16^1 + 12 \cdot 16^0 \\
+&= 10 \cdot 4.096 + 15 \cdot 256 + 3 \cdot 16 + 12 \cdot 1 \\
+&= 40.960 + 3.840 + 48 + 12 = \mathbf{44.860}
+\end{aligned}$$
+
+### RU
+**Значения разрядов:** $A = 10,\; F = 15,\; 3 = 3,\; C = 12$
+
+$$\begin{aligned}
+\text{0xAF3C} &= 10 \cdot 16^3 + 15 \cdot 16^2 + 3 \cdot 16^1 + 12 \cdot 16^0 \\
+&= 10 \cdot 4.096 + 15 \cdot 256 + 3 \cdot 16 + 12 \cdot 1 \\
+&= 40.960 + 3.840 + 48 + 12 = \mathbf{44.860}
+\end{aligned}$$
+
+<!-- card -->
+topic: zahlensysteme
+slug: dezimal-zu-binaer-173
+tags: [ap1, zahlensysteme, binaer, dezimal]
+
+## Wandeln Sie die Dezimalzahl 173 in eine Binärzahl um und geben Sie den vollständigen Rechenweg an.
+
+### DE
+**Divisionsmethode (Restwertverfahren):**
+- $173 : 2 = 86$, Rest **$1$**
+- $86 : 2 = 43$, Rest **$0$**
+- $43 : 2 = 21$, Rest **$1$**
+- $21 : 2 = 10$, Rest **$1$**
+- $10 : 2 = 5$, Rest **$0$**
+- $5 : 2 = 2$, Rest **$1$**
+- $2 : 2 = 1$, Rest **$0$**
+- $1 : 2 = 0$, Rest **$1$**
+
+Reste von **unten nach oben** lesen: **$173_{10} = 10101101_2$**.
+
+*Probe:* $1 \cdot 2^7 + 0 \cdot 2^6 + 1 \cdot 2^5 + 0 \cdot 2^4 + 1 \cdot 2^3 + 1 \cdot 2^2 + 0 \cdot 2^1 + 1 \cdot 2^0 = 128 + 32 + 8 + 4 + 1 = 173$.
+
+### RU
+**Метод деления (Restwertverfahren):**
+- $173 : 2 = 86$, остаток **$1$**
+- $86 : 2 = 43$, остаток **$0$**
+- $43 : 2 = 21$, остаток **$1$**
+- $21 : 2 = 10$, остаток **$1$**
+- $10 : 2 = 5$, остаток **$0$**
+- $5 : 2 = 2$, остаток **$1$**
+- $2 : 2 = 1$, остаток **$0$**
+- $1 : 2 = 0$, остаток **$1$**
+
+Читаем остатки **снизу вверх**: **$173_{10} = 10101101_2$**.
+
+*Проверка:* $1 \cdot 2^7 + 0 \cdot 2^6 + 1 \cdot 2^5 + 0 \cdot 2^4 + 1 \cdot 2^3 + 1 \cdot 2^2 + 0 \cdot 2^1 + 1 \cdot 2^0 = 128 + 32 + 8 + 4 + 1 = 173$.
+
+<!-- card -->
+topic: algorithmen
+slug: binaere-vs-lineare-suche2
+tags: [ap1, algorithmen, suche, zeitkomplexitaet]
+
+## Was ist der Unterschied zwischen einer binären Suche und einer linearen Suche? Berechnen Sie die maximale Anzahl Vergleiche bei 1024 Elementen.
+
+### DE
+- **Lineare Suche:** prüft Elemente nacheinander (auch für unsortierte Daten geeignet); Worst Case $O(n)$.
+- **Binäre Suche:** setzt sortierte Daten voraus, vergleicht mit dem mittleren Element und halbiert den Suchbereich je Schritt (*Divide and Conquer*); Worst Case $O(\log n)$.
+- **Max. Vergleiche bei $n = 1024$:**
+  - Linear: $1024$ Vergleiche.
+  - Binär: $\lfloor \log_2(1024) \rfloor + 1 = 10 + 1 = 11$ Vergleiche (bei $10$ Halbierungsschritten; $2^{10} = 1024$).
+
+### RU
+- **Линейный поиск (Lineare Suche):** проверяет элементы последовательно (подходит и для неотсортированных данных); Worst Case $O(n)$.
+- **Бинарный поиск (Binäre Suche):** требует отсортированных данных, сравнивает со средним элементом и вдвое сокращает область поиска на каждом шаге (*Divide and Conquer*); Worst Case $O(\log n)$.
+- **Макс. число сравнений при $n = 1024$:**
+  - Линейный: $1024$ сравнения.
+  - Бинарный: $\lfloor \log_2(1024) \rfloor + 1 = 10 + 1 = 11$ сравнений (при $10$ делениях пополам; $2^{10} = 1024$).
+
+<!-- card -->
+topic: systemtechnik
+slug: ntfs-vs-ext4
+tags: [ap1, systemtechnik, dateisysteme, linux, windows]
+
+## Nennen Sie drei wesentliche Unterschiede zwischen den Dateisystemen NTFS und ext4. In welchem Einsatzbereich wird jeweils welches bevorzugt?
+
+### DE
+- **Betriebssystem / Kompatibilität:** **NTFS** ist das Standard-Dateisystem für **Windows** (nativ voll unterstützt); **ext4** ist das Standard-Dateisystem für **Linux** (unter Windows nur mit Zusatztools les-/schreibbar).
+- **Rechteverwaltung:** **NTFS** nutzt detaillierte **ACLs** (*Access Control Lists*, Windows-Benutzer/Gruppen) und unterstützt Dateikompression/-verschlüsselung (**EFS**); **ext4** nutzt klassische **UNIX-Dateirechte** (*Owner/Group/Others*, `rwx`) sowie optionale **POSIX-ACLs**.
+- **Struktur / Fragmentierung:** **NTFS** verwaltet Dateien über die **MFT** (*Master File Table*) und neigt stärker zur Fragmentierung; **ext4** nutzt **Inodes** und **Extents** (zusammenhängende Speicherblöcke), wodurch Fragmentierung geringer ausfällt.
+- **Einsatzbereich:** **NTFS** bevorzugt für **Windows-Clients, Windows-Server** und interne Windows-Laufwerke; **ext4** bevorzugt für **Linux-Desktops, Linux-Server** und eingebettete Linux-Systeme.
+
+### RU
+- **ОС / совместимость:** **NTFS** — стандартная файловая система для **Windows** (полная нативная поддержка); **ext4** — стандартная файловая система для **Linux** (в Windows доступна только со сторонними утилитами).
+- **Управление правами:** **NTFS** использует детальные списки **ACL** (*Access Control Lists*, пользователи/группы Windows) и поддерживает сжатие/шифрование файлов (**EFS**); **ext4** использует классические **права UNIX** (*Owner/Group/Others*, `rwx`) и опциональные **POSIX-ACL**.
+- **Структура / фрагментация:** **NTFS** хранит метаданные в **MFT** (*Master File Table*) и сильнее подвержена фрагментации; **ext4** использует **Inodes** и **Extents** (непрерывные блоки данных), что снижает фрагментацию.
+- **Область применения:** **NTFS** предпочтительна для **клиентских и серверных систем Windows**; **ext4** предпочтительна для **Linux-десктопов, Linux-серверов** и встраиваемых систем на базе Linux.
+
+<!-- card -->
+topic: systemtechnik
+slug: hypervisor-typ-1-vs-typ-2
+tags: [ap1, systemtechnik, virtualisierung, hypervisor]
+
+## Was unterscheidet einen Typ-1-Hypervisor von einem Typ-2-Hypervisor? Nennen Sie jeweils ein Produktbeispiel und ein typisches Einsatzszenario.
+
+### DE
+- **Typ-1-Hypervisor (*Bare-Metal*):** läuft **direkt auf der physischen Hardware** ohne Host-Betriebssystem; sehr geringer **Overhead**, hohe Performance, Stabilität und Isolation.
+  - *Produktbeispiel:* **VMware ESXi** *(auch Microsoft Hyper-V, Proxmox VE)*.
+  - *Einsatzszenario:* **Rechenzentren / produktive Server-Virtualisierung** (z. B. Betrieb mehrerer Unternehmensserver auf einem Host).
+- **Typ-2-Hypervisor (*Hosted*):** läuft als **Anwendung auf einem installierten Host-Betriebssystem** (z. B. Windows, Linux, macOS); höherer **Overhead** und geringere Performance, dafür einfache Einrichtung.
+  - *Produktbeispiel:* **Oracle VirtualBox** *(auch VMware Workstation / Fusion)*.
+  - *Einsatzszenario:* **Test-, Entwicklungs- und Lernumgebungen** auf Desktop-PCs/Laptops (z. B. Ausprobieren anderer Betriebssysteme).
+
+### RU
+- **Гипервизор 1-го типа (*Bare-Metal*):** работает **напрямую на физическом оборудовании** без хостовой ОС; минимальный **Overhead**, высокая производительность, стабильность и изоляция.
+  - *Пример продукта:* **VMware ESXi** *(также Microsoft Hyper-V, Proxmox VE)*.
+  - *Типичный сценарий:* **дата-центры / продуктивная виртуализация серверов** (например, запуск нескольких корпоративных серверов на одном хосте).
+- **Гипервизор 2-го типа (*Hosted*):** запускается как **приложение поверх установленной хостовой ОС** (например, Windows, Linux, macOS); выше **Overhead** и ниже производительность, но проще в установке и настройке.
+  - *Пример продукта:* **Oracle VirtualBox** *(также VMware Workstation / Fusion)*.
+  - *Типичный сценарий:* **среды тестирования, разработки и обучения** на десктопах/ноутбуках (например, запуск других ОС для экспериментов).
+
+<!-- card -->
+topic: netzwerk
+slug: dns-aufloesung
+tags: [ap1, netzwerk, dns, protokolle]
+
+## Beschreiben Sie den DNS-Auflösungsprozess, wenn ein Benutzer www.beispiel.de im Browser eingibt. Welche DNS-Server sind beteiligt?
+
+### DE
+1. **Lokaler Check:** Browser prüft **Browser-Cache**, **OS-Cache** und `hosts`-Datei. Bei Fehlschlag sendet er eine **rekursive Anfrage** an den konfigurierten DNS-Resolver.
+2. **Rekursiver Resolver (*ISP-/DNS-Server*):** prüft seinen eigenen Cache; bei Fehlschlag führt er **iterative Abfragen** durch:
+   - **Root-Nameserver (`.`):** kennt nicht die IP, verweist aber auf den zuständigen **TLD-Nameserver** für `.de`.
+   - **TLD-Nameserver (`.de`, z. B. DENIC):** verweist auf den **autoritativen Nameserver** für `beispiel.de`.
+   - **Autoritativer Nameserver (`beispiel.de`):** liefert die zugehörige **IP-Adresse** (*A-Record* für IPv4 / *AAAA-Record* für IPv6) samt **TTL** zurück.
+3. **Antwort & Caching:** Der Resolver speichert den Eintrag für die Dauer der **TTL** im Cache und gibt die IP an den Client zurück; der Browser baut die Verbindung zum Webserver auf.
+
+**Beteiligte DNS-Server:** Rekursiver Resolver, Root-Nameserver, TLD-Nameserver, Autoritativer Nameserver.
+
+### RU
+1. **Локальная проверка:** браузер проверяет **кэш браузера**, **кэш ОС** и файл `hosts`. При отсутствии записи он отправляет **рекурсивный запрос** настроенному DNS-резолверу.
+2. **Рекурсивный резолвер (*DNS-сервер провайдера / сети*):** проверяет свой кэш; при отсутствии записи выполняет **итеративные запросы**:
+   - **Корневой сервер (*Root-Nameserver*, `.`):** не знает IP, но указывает на нужный **TLD-Nameserver** для зоны `.de`.
+   - **TLD-Nameserver (`.de`, напр. DENIC):** указывает на **авторитетный сервер имён** домена `beispiel.de`.
+   - **Авторитетный сервер (*Autoritativer Nameserver*, `beispiel.de`):** возвращает **IP-адрес** (*A-Record* для IPv4 / *AAAA-Record* для IPv6) вместе с **TTL**.
+3. **Ответ и кэширование:** резолвер кэширует запись на время **TTL** и передаёт IP клиенту; браузер устанавливает соединение с веб-сервером.
+
+**Участвующие DNS-серверы:** рекурсивный резолвер, Root-Nameserver, TLD-Nameserver, авторитетный Nameserver.
+
+<!-- card -->
+topic: netzwerk
+slug: ipv4-subnetting-10-0-0-0-8-500-hosts
+tags: [ap1, netzwerk, subnetting, ipv4, cidr]
+
+## Berechnen Sie: Ein Netzwerk 10.0.0.0/8 soll in Subnetze mit jeweils maximal 500 Hosts unterteilt werden. Welche Subnetzmaske benötigen Sie und wie viele Subnetze entstehen?
+
+### DE
+1. **Host-Bits bestimmen:** $2^h - 2 \ge 500$
+   - $h = 8$: $2^8 - 2 = 254$ (zu klein)
+   - $h = 9$: $2^9 - 2 = 510 \ge 500$ → **$9$ Host-Bits**
+2. **Subnetzmaske / CIDR:**
+   - Netz-Bits: $32 - 9 = 23$ → **`/23`**
+   - Dezimal: **`255.255.254.0`** ($11111111.11111111.11111110.00000000$)
+3. **Anzahl Subnetze:**
+   - Zusätzliche Subnetz-Bits: $23 - 8 = 15$
+   - Anzahl: $2^{15} = \mathbf{32.768}$ **Subnetze** *(je 512 Adressen / 510 nutzbare Hosts, Schrittweite 2 im 3. Oktett, z. B. `10.0.0.0/23`, `10.0.2.0/23`)*
+
+### RU
+1. **Определение host-битов:** $2^h - 2 \ge 500$
+   - $h = 8$: $2^8 - 2 = 254$ (мало)
+   - $h = 9$: $2^9 - 2 = 510 \ge 500$ → **$9$ host-битов**
+2. **Маска подсети / CIDR:**
+   - Биты сети: $32 - 9 = 23$ → **`/23`**
+   - Десятичная: **`255.255.254.0`** ($11111111.11111111.11111110.00000000$)
+3. **Количество подсетей:**
+   - Заимствованные биты подсети: $23 - 8 = 15$
+   - Количество: $2^{15} = \mathbf{32.768}$ **подсетей** *(по 512 адресов / 510 хостов, шаг 2 в 3-м октете, напр. `10.0.0.0/23`, `10.0.2.0/23`)*

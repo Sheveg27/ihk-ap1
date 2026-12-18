@@ -37,9 +37,12 @@ nav:
       - Bubble Vs Merge Sort: algorithmen/bubble-vs-merge-sort.md
       - Hashmap Hashing Kollisionen: algorithmen/hashmap-hashing-kollisionen.md
       - Binaere Vs Lineare Suche: algorithmen/binaere-vs-lineare-suche.md
+      - Big O Notation: algorithmen/big-o-notation.md
+      - Binaere Vs Lineare Suche2: algorithmen/binaere-vs-lineare-suche2.md
   - Bwl:
       - Amortisationszeit Kumulationsmethode: bwl/amortisationszeit-kumulationsmethode.md
       - Nutzwertanalyse Server: bwl/nutzwertanalyse-server.md
+      - Tco Total Cost Of Ownership: bwl/tco-total-cost-of-ownership.md
   - Datenbanken:
       - Acid Eigenschaften Transaktionen: datenbanken/acid-eigenschaften-transaktionen.md
       - Sql Ddl Dml Dcl: datenbanken/sql-ddl-dml-dcl.md
@@ -48,6 +51,7 @@ nav:
       - Usb 3 2 Gen Vergleich: hardware/usb-3-2-gen-vergleich.md
   - It Sicherheit:
       - Cia Triade: it-sicherheit/cia-triade.md
+      - Cia Triade2: it-sicherheit/cia-triade2.md
   - Netzwerk:
       - Vlan Access Trunk: netzwerk/vlan-access-trunk.md
       - Nat Pat Ipv4: netzwerk/nat-pat-ipv4.md
@@ -58,6 +62,8 @@ nav:
       - Netzwerkdiagnose Cli Tools: netzwerk/netzwerkdiagnose-cli-tools.md
       - Wlan Standards Wifi 5 Vs 6: netzwerk/wlan-standards-wifi-5-vs-6.md
       - Proxy Forward Vs Reverse: netzwerk/proxy-forward-vs-reverse.md
+      - Dns Aufloesung: netzwerk/dns-aufloesung.md
+      - Ipv4 Subnetting 10 0 0 0 8 500 Hosts: netzwerk/ipv4-subnetting-10-0-0-0-8-500-hosts.md
   - Programmierung:
       - Compiler Vs Interpreter: programmierung/compiler-vs-interpreter.md
   - Softwareentwicklung:
@@ -69,7 +75,12 @@ nav:
       - Wasserfall Vs Scrum: softwareentwicklung/wasserfall-vs-scrum.md
   - Systemtechnik:
       - Container Vs Vm: systemtechnik/container-vs-vm.md
+      - Ntfs Vs Ext4: systemtechnik/ntfs-vs-ext4.md
+      - Hypervisor Typ 1 Vs Typ 2: systemtechnik/hypervisor-typ-1-vs-typ-2.md
   - Wirtschaft:
       - Dsgvo Grundsaetze Verantwortlicher Auftragsverarbeiter: wirtschaft/dsgvo-grundsaetze-verantwortlicher-auftragsverarbeiter.md
       - Earned Value Analyse Projektstand: wirtschaft/earned-value-analyse-projektstand.md
+  - Zahlensysteme:
+      - Hex Zu Dezimal Af3C: zahlensysteme/hex-zu-dezimal-af3c.md
+      - Dezimal Zu Binaer 173: zahlensysteme/dezimal-zu-binaer-173.md
   - Tags: tags.md
